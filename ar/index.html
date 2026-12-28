@@ -4,40 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Poltrona campione in realtà aumentata</title>
+<title>Poltrona campione in realtà aumentata · Arrapp</title>
+<link rel="icon" type="image/png" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
 <script type="module" src="model-viewer.min.js"></script>
 <style>
 @font-face{font-family:Switzer;src:url(../fonts/switzer-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Switzer;src:url(../fonts/switzer-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:light;--ink:#211d19;--mute:#6a625a;--line:#ddd8d1;--soft:#f2f0ed;--go:#e4572e}
+:root{color-scheme:light;--ink:#211d19;--mute:#6a625a;--line:#ddd8d1;--soft:#f2f0ed;--go:#d02c32;--go2:#c94f1f;--arancio:#df7f2f}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Switzer,system-ui,sans-serif}
 button{font:600 16px/1 Switzer,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;min-height:52px;border-radius:26px;padding:0 24px}
 button:focus-visible{outline:3px solid var(--go);outline-offset:3px}
 main{max-width:1080px;margin:auto;padding:0 20px 48px;display:grid;gap:28px}
-.foto{background:var(--soft);margin:0 -20px;aspect-ratio:1}
+.foto{background:var(--soft);margin:0 -20px;aspect-ratio:4/3}
 .foto img{width:100%;height:100%;object-fit:contain;display:block}
 h1{font-size:32px;line-height:1.1;font-weight:600;margin:0 0 8px;letter-spacing:-.02em}
 p{margin:0 0 20px;color:var(--mute);max-width:46ch}
 dl{display:grid;grid-template-columns:1fr auto;margin:0 0 28px;border-top:1px solid var(--line)}
 dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}dd{font-weight:600}
-#apri{width:100%;background:var(--ink);color:#fff}
-@media(min-width:800px){main{grid-template-columns:1.25fr 1fr;align-items:center;min-height:100vh;gap:56px;padding:32px}.foto{margin:0}}
+#apri,#ar{background:linear-gradient(90deg,var(--go),var(--go2));color:#fff}
+#apri{width:100%}
+header{max-width:1080px;margin:auto;padding:18px 20px}
+.logo{display:block;width:148px;height:auto}
+dialog .logo{position:absolute;z-index:2;left:20px;top:max(17px,calc(env(safe-area-inset-top) + 5px));width:120px}
+@media(min-width:800px){main{grid-template-columns:1.25fr 1fr;align-items:center;min-height:calc(100vh - 80px);gap:56px;padding:20px 20px 48px}.foto{margin:0;aspect-ratio:1}}
 dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#fff;color:inherit}
 model-viewer{width:100%;height:100%;background:#fff;--poster-color:transparent;--progress-bar-color:var(--go)}
 #chiudi{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:12px;background:var(--soft);min-height:44px;padding:0 18px}
 .basso{position:absolute;left:20px;right:20px;bottom:max(24px,env(safe-area-inset-bottom));margin:auto;max-width:420px}
-#ar{width:calc(100% - 40px);background:var(--go);color:#1a0d08}
+#ar{width:calc(100% - 40px)}
 #no{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:16px;align-items:center;font-size:15px}
 @media(min-width:800px){#no{left:auto;right:24px;width:340px}}
 #no img{width:112px;height:112px;flex:none}
 .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%)}
 .p{width:1px;height:1px}
 #linee{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#linee line{stroke:var(--ink);stroke-width:1.2}
+#linee line{stroke:var(--arancio);stroke-width:1.6}
 </style>
 </head>
 <body>
+<header><img class="logo" src="arrapp-logo.webp" width="720" height="125" alt="Arrapp"></header>
 <main>
   <div class="foto"><img src="poltrona.webp" width="1200" height="1200" alt="Poltrona con struttura in legno e cuscini in tessuto chiaro"></div>
   <div>
@@ -49,6 +56,7 @@ model-viewer{width:100%;height:100%;background:#fff;--poster-color:transparent;-
 </main>
 <dialog id="vista" aria-label="Poltrona in 3D">
   <button id="chiudi" type="button">Chiudi</button>
+  <img class="logo" src="arrapp-logo.webp" width="720" height="125" alt="">
   <!-- Per un altro prodotto: cambiare src, ios-src, alt e le misure più in basso -->
   <model-viewer id="mv" src="poltrona.glb" ios-src="poltrona.usdz" alt="Modello 3D della poltrona campione"
     ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="lazy"
